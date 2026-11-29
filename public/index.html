@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>VideoCourts&trade; — Virtual Court System</title>
+<link rel="stylesheet" href="./assets/site.css" />
+</head>
+<body>
+<header>
+<div class="wrap">
+  <div class="brand">
+    <h1>VideoCourts&trade; Virtual Court System</h1>
+    <span>Backend: <strong id="apiStatus">Checking...</strong></span>
+  </div>
+  <nav class="nav-row" aria-label="Platform navigation">
+    <button type="button" class="nav-btn active" data-view="overview" onclick="switchView('overview')">Overview</button>
+    <button type="button" class="nav-btn" data-view="courtroom" onclick="switchView('courtroom')">Courtroom</button>
+    <button type="button" class="nav-btn" data-view="evidence" onclick="switchView('evidence')">Evidence</button>
+    <button type="button" class="nav-btn" data-view="enrollment" onclick="switchView('enrollment')">Hearing Request</button>
+    <button type="button" class="primary" onclick="requestHearing()">Request Hearing</button>
+    <button type="button" onclick="searchCases()">Search Case</button>
+    <button type="button" onclick="openRulesModal()">Court Rules</button>
+  </nav>
+</div>
+</header>
+
+<main class="wrap">
+<section id="view-overview" class="panel">
+  <h2>Case Search &amp; Platform Modules</h2>
+  <pre id="caseOutput">No case search run yet.</pre>
+  <div class="grid">
+    <article class="card"><h3>Biometric Identity</h3><p>Participant verification and role check-in workflow.</p></article>
+    <article class="card"><h3>Virtual Courtrooms</h3><p>Remote hearing room, audio/video controls, and session status.</p></article>
+    <article class="card"><h3>Evidence Chain</h3><p>Exhibit records, manifest verification, and audit log.</p></article>
+    <article class="card"><h3>Docket &amp; Filings</h3><p>Case lookup, hearing requests, and court filings.</p></article>
+  </div>
+</section>
+
+<section id="view-courtroom" class="panel hidden">
+  <h2>Virtual Courtroom</h2>
+  <p id="mediaStatus">Camera and microphone idle.</p>
+  <div class="nav-row">
+    <button type="button" class="primary" onclick="startRoomMedia()">Start Camera &amp; Mic</button>
+    <button type="button" onclick="toggleCourtMic()">Toggle Mic</button>
+    <button type="button" onclick="toggleCourtCam()">Toggle Camera</button>
+  </div>
+  <div style="margin-top:0.9rem;">
+    <video id="localCourtVideo" autoplay muted playsinline style="max-width:480px;width:100%;border-radius:8px;background:#000;"></video>
+  </div>
+</section>
+
+<section id="view-evidence" class="panel hidden">
+  <h2>Evidence Log</h2>
+  <p>Digital exhibit review and verification queue.</p>
+</section>
+
+<section id="view-enrollment" class="panel hidden">
+  <h2>Hearing &amp; Enrollment Status</h2>
+  <pre id="enrollOutput">No hearing request submitted yet.</pre>
+</section>
+</main>
+
+<div id="rulesModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rulesTitle">
+<div class="modal-box">
+  <h2 id="rulesTitle">Virtual Court Conduct &amp; Rules</h2>
+  <p>Participants must join on time, stay muted unless speaking, keep cameras active during proceedings, and avoid unauthorized recording.</p>
+  <div class="modal-actions">
+    <button type="button" onclick="closeRulesModal(false)">Close</button>
+    <button type="button" class="primary" onclick="closeRulesModal(true)">Agree &amp; Continue</button>
+  </div>
+</div>
+</div>
+
+<script src="./assets/site.js" defer></script>
+</body>
+</html>
